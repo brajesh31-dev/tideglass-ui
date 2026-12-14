@@ -22,7 +22,7 @@ try{
  const gauge=get('tide-progress');gauge.setAttribute('max','40');gauge.value=20;const meter=gauge.shadowRoot.querySelector('[role=progressbar]');
  check(meter.getAttribute('aria-valuenow')==='20'&&meter.getAttribute('aria-valuemax')==='40','progress values');
  check(matchMedia('(prefers-reduced-motion: reduce)').matches&&getComputedStyle(ping.shadowRoot.querySelector('.rings i')).animationName==='none','reduced motion');
- const iframe=get('iframe');await new Promise(resolve=>{iframe.onload=resolve;iframe.src='../'});
+ const iframe=get('iframe');await new Promise(resolve=>{iframe.onload=resolve;iframe.src='../index.html'});
  const doc=iframe.contentDocument;await doc.defaultView.customElements.whenDefined('tide-depth');
  check(doc.querySelectorAll('.grid article').length===6,'gallery component count');
  check(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+2,'gallery mobile layout overflow');
