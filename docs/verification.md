@@ -1,0 +1,2 @@
+# Verification
+Run npm test, npm run test:browser, npm run build and npm run pack:components. The browser gate loads each component's HTML explicitly so it works under both file-based CI and HTTP Pages. Each scoped tarball is installed in a clean consumer and must register only its declared tag. The umbrella remains compatible. The Pages deployment and release archives are verified independently. GitHub Packages and public npm are separate.
