@@ -1,0 +1,45 @@
+{
+  "name": "@brajesh31-dev/tideglass-ui-progress",
+  "version": "1.3.0",
+  "description": "Tideglass UI Tide gauge: Measured coverage advances a damped liquid trough and meniscus.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/tideglass-ui.git",
+    "directory": "progress"
+  },
+  "homepage": "https://brajesh31-dev.github.io/tideglass-ui/progress/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/tideglass-ui/issues"
+  },
+  "keywords": [
+    "tideglass-ui",
+    "web-components",
+    "custom-elements",
+    "bathymetry",
+    "motion"
+  ],
+  "exports": {
+    ".": {
+      "types": "./progress.d.ts",
+      "import": "./progress.js",
+      "default": "./progress.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./progress.d.ts",
+  "files": [
+    "progress.js",
+    "progress.d.ts",
+    "index.html",
+    "style.css",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
