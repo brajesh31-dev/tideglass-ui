@@ -30,6 +30,15 @@ try{
  const doc=iframe.contentDocument;await doc.defaultView.customElements.whenDefined('tide-depth');
  check(doc.querySelectorAll('.grid article').length===6,'gallery component count');
  check(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+2,'gallery mobile layout overflow');
+ const tags=['tide-current','tide-depth','tide-ping','tide-buoys','tide-trench','tide-progress'];
+ const slugs=['current','depth','ping','buoys','trench','progress'];
+ for(let i=0;i<slugs.length;i++){
+   await new Promise(resolve=>{iframe.onload=resolve;iframe.src='../'+slugs[i]+'/';});
+   const isolated=iframe.contentDocument, reg=iframe.contentWindow.customElements;
+   check(isolated.querySelector(tags[i])&&reg.get(tags[i]),slugs[i]+' must render');
+   check(tags.filter(tag=>reg.get(tag)).join('')===tags[i],slugs[i]+' only registers its own tag');
+   check(isolated.documentElement.scrollWidth<=isolated.documentElement.clientWidth+2,slugs[i]+' overflows phone');
+ }
  get('#result').textContent='PASS';
 }catch(e){get('#result').textContent='FAIL: '+e.message;}
 </script>
