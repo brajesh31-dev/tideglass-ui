@@ -33,7 +33,7 @@ try{
  const tags=['tide-current','tide-depth','tide-ping','tide-buoys','tide-trench','tide-progress'];
  const slugs=['current','depth','ping','buoys','trench','progress'];
  for(let i=0;i<slugs.length;i++){
-   await new Promise(resolve=>{iframe.onload=resolve;iframe.src='../'+slugs[i]+'/';});
+   await new Promise(resolve=>{iframe.onload=resolve;iframe.src='../'+slugs[i]+'/index.html';});
    const isolated=iframe.contentDocument, reg=iframe.contentWindow.customElements;
    check(isolated.querySelector(tags[i])&&reg.get(tags[i]),slugs[i]+' must render');
    check(tags.filter(tag=>reg.get(tag)).join('')===tags[i],slugs[i]+' only registers its own tag');
