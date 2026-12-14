@@ -11,7 +11,7 @@
 <div class="grid">
 <article><p class="plate">01 / MODE</p><h3>Current switch</h3><p>Switch a current layer on or off.</p><tide-current id="current" label="Current overlay"></tide-current><p class="micro" id="current-caption">Current overlay off</p></article>
 <article><p class="plate">02 / INPUT</p><h3>Depth sampler</h3><p>Set the survey contour in meters.</p><tide-depth label="Contour depth" max="1500" value="420"></tide-depth></article>
-<article><p class="plate">03 / ACTION</p><h3>Sonar ping</h3><p>Transmit a pulse and count returns.</p><tide-ping></tide-ping></article>
+<article><p class="plate">03 / ACTION</p><h3>Sonar ping</h3><p>Sweep a heading, charge a pulse, and read its return.</p><tide-ping></tide-ping></article>
 <article><p class="plate">04 / NAVIGATION</p><h3>Buoy tabs</h3><p>Compare three survey zones.</p><tide-buoys><span slot="shelf">Shelf: 40–180 m. Broad, shallow terrain.</span><span slot="slope">Slope: 180–800 m. Closely spaced contours.</span><span slot="basin">Basin: below 800 m. Slow-moving deep water.</span></tide-buoys></article>
 <article><p class="plate">05 / DISCLOSURE</p><h3>Trench notes</h3><p>Keep extra context under a fold.</p><tide-trench label="Show survey note">The contours are fictional. Close spacing illustrates a steep drop near the shelf edge.</tide-trench></article>
 <article><p class="plate">06 / FEEDBACK</p><h3>Tide gauge</h3><p>Fill the chart as sample points arrive.</p><tide-progress id="progress" value="36"></tide-progress><div class="row"><button id="sample">Add sample</button><button id="reset">Reset coverage</button></div><p class="sr" id="progress-status" role="status"></p></article>
