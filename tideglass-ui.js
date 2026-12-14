@@ -1,3 +1,4 @@
+// Bundled from the six component files. Rebuild with npm run build:components.
 // Tideglass UI. Copyright (c) 2026 Brajesh Kumar. MIT.
 const common = `
 :host{display:block;color:var(--tg-ink,#e5f8f5);font:inherit;color-scheme:dark}
@@ -112,6 +113,7 @@ export class TideDepth extends TideElement{
   }
   update(){this.name.textContent=this.text('label','Contour depth');this.input.max=this.max;this.input.value=this.value;this.input.disabled=this.hasAttribute('disabled');this.input.setAttribute('aria-valuetext',this.value+' meters');this.readout.textContent=this.value+' m';this.winch.to(this.value/this.max);}
 }
+
 export class TidePing extends TideElement{
   static observedAttributes=['label','disabled'];
   constructor(){super();const r=this.mount(`
@@ -175,7 +177,6 @@ export class TidePing extends TideElement{
   formatBearing(){return String((this.bearing+360)%360).padStart(3,'0')+'°';}
   update(){this.name.textContent=this.text('label','Send sonar ping');this.b.disabled=this.hasAttribute('disabled');if(this.b.disabled){this.press=null;this.panel.removeAttribute('data-charging');}}
 }
-
 
 export class TideTrench extends TideElement{
   static observedAttributes=['label','open'];
@@ -258,6 +259,7 @@ export class TideBuoys extends TideElement{
   }
   update(){this.list.setAttribute('aria-label',this.text('label','Survey zones'));const index=['shelf','slope','basin'].indexOf(this.value);this.tabs.forEach((t,i)=>{const active=i===index;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;this.panels[i].hidden=!active;});this.mooring.to(index);}
 }
+
 export const components=Object.freeze({'tide-current':TideCurrent,'tide-depth':TideDepth,'tide-ping':TidePing,'tide-trench':TideTrench,'tide-progress':TideProgress,'tide-buoys':TideBuoys});
 export function registerTideglass(registry=globalThis.customElements){if(!registry)return;for(const [name,ctor] of Object.entries(components))if(!registry.get(name))registry.define(name,ctor);}
 registerTideglass();
