@@ -2,14 +2,14 @@
 
 # Tideglass UI
 
-**The Current Atlas.** Six dependency-free Web Components inspired by bathymetric contour charts, with purpose-built motion and visible state feedback. Chart imagery is original SVG; system fonts are not bundled.
+**The Current Atlas.** Six dependency-free Web Components built as working bathymetric instruments. Each has original layered SVG artwork and a different motion model driven by its actual state. Chart imagery is original SVG; system fonts are not bundled.
 
-- **Current Switch:** tactile current-layer toggle.
-- **Depth Sampler:** native range with a depth column and readable meters.
-- **Sonar Ping:** steerable pulse with layered wavefronts, readouts, and keyboard controls.
-- **Buoy Tabs:** keyboard-navigable survey zone tabs.
-- **Trench Notes:** native disclosure with a contour-fold entrance.
-- **Tide Gauge:** animated determinate survey coverage.
+- **Current Switch:** sluice gate, drawn channel and outfall driven by the switch.
+- **Depth Sampler:** native range with a damped towed probe, flexing cable and readable meters.
+- **Sonar Ping:** steerable wavefront with distance-timed returns from fixed contacts.
+- **Buoy Tabs:** keyboard tabs that shift weighted bobbing moorings.
+- **Trench Notes:** native disclosure with a paired geological hatch.
+- **Tide Gauge:** determinate coverage with a liquid front, undertow and settling meniscus.
 
 ## Try it
 
@@ -57,6 +57,7 @@ The browser smoke suite needs a Chromium-family browser on PATH, or set `CHROME_
 
 - [API and theming](docs/api.md)
 - [Accessibility](docs/accessibility.md)
+- [Material and motion](docs/material-motion.md)
 - [Release and Pages](docs/releasing.md)
 - [Contributing](CONTRIBUTING.md)
 - [License](LICENSE) · [Asset notice](NOTICE.md)
