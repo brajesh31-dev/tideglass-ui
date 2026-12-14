@@ -2,6 +2,8 @@
 
 # Tideglass UI
 
+[![Live demo](https://img.shields.io/badge/Live-demo-166c72)](https://brajesh31-dev.github.io/tideglass-ui/) [![GitHub release v1.3.0](https://img.shields.io/badge/Release-v1.3.0-356449)](https://github.com/brajesh31-dev/tideglass-ui/releases/tag/v1.3.0) [![MIT license](https://img.shields.io/badge/License-MIT-614b75)](LICENSE) [![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-444b55)](https://github.com/brajesh31-dev/tideglass-ui/actions)
+
 **The Current Atlas.** Six dependency-free Web Components built as working bathymetric instruments. Each has original layered SVG artwork and a different motion model driven by its actual state. Chart imagery is original SVG; system fonts are not bundled.
 
 - **[Current Switch](current/):** sluice gate, drawn channel and outfall driven by the switch.
@@ -27,6 +29,10 @@ For local demos, serve the repository root (not an individual component folder):
 ```sh
 python3 -m http.server 8080
 ```
+
+## Integration and motion
+
+Use the standalone routes to try components without loading the rest of the atlas. Test a control with the keyboard and with your system’s reduced-motion setting before integrating it. The [accessibility guide](docs/accessibility.md) covers the keyboard model and the changes under reduced motion.
 
 ## Install one component
 
