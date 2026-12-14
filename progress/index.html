@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Tide gauge standalone Tideglass UI demo."><title>Tide gauge · Tideglass UI</title><link rel="stylesheet" href="./style.css"><script type="module" src="./progress.js"></script></head><body><main><p class="cap">TIDEGLASS UI / FIELD INSTRUMENT 06</p><h1>Tide gauge</h1><p class="intro">Measured coverage advances a damped liquid trough and meniscus.</p><section class="instrument" aria-label="Interactive instrument"><tide-progress value="36"></tide-progress><div class="actions"><button type="button" id="sample">Add sample</button><button type="button" id="reset">Reset coverage</button><p id="report" role="status"></p></div></section><nav aria-label="Component links"><a href="./README.md">Component guide</a><a href="https://brajesh31-dev.github.io/tideglass-ui/#components">Full field kit</a></nav></main><script type="module">
+  const gauge=document.querySelector('tide-progress');
+  function set(n){gauge.value=n;document.querySelector('#report').textContent='Coverage '+gauge.value+' percent.';}
+  document.querySelector('#sample').addEventListener('click',()=>set(gauge.value+8));
+  document.querySelector('#reset').addEventListener('click',()=>set(0));
+  </script></body></html>
