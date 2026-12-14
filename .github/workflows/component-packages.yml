@@ -5,8 +5,12 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/component-packages.yml']
 permissions:
   contents: read
+  actions: read
   packages: write
 concurrency:
   group: standalone-component-packages
@@ -29,16 +33,17 @@ jobs:
       - name: Verify current stable release and build standalone packages
         env:
           GH_TOKEN: ${{ github.token }}
-          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha || '' }}
         run: |
           set -euo pipefail
           latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
           [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           tagged=$(git rev-parse "$latest^{commit}")
-          if [[ "$tagged" != "$VERIFIED_SHA" ]]; then
+          if [[ -n "$VERIFIED_SHA" && "$tagged" != "$VERIFIED_SHA" ]]; then
             echo "No component publication: latest tag is not the verified commit."
             exit 0
           fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$tagged&status=success&per_page=30" --jq 'any(.workflow_runs[]; .name=="Publish verified version" and .conclusion=="success")')" = true
           git checkout --detach "$tagged"
           [[ -n "$(node -p "require('./package.json').scripts['pack:components'] || ''")" ]]
           npm run pack:components
@@ -65,7 +70,7 @@ jobs:
               test "$(cat "$RUNNER_TEMP/item-integrity")" = "$checksum"
             else
               grep -q 'E404' "$RUNNER_TEMP/item-errors" || { cat "$RUNNER_TEMP/item-errors" >&2; exit 1; }
-              npm publish "$archive" --ignore-scripts --registry "$registry"
+              npm publish "$PWD/$archive" --ignore-scripts --registry "$registry"
             fi
             actual=''
             for attempt in 1 2 3 4; do
