@@ -22,6 +22,7 @@ jobs:
           node-version: 24.14.0
           package-manager-cache: false
       - run: npm test
+      - run: npm run pack:components
       - run: CHROME_PATH="$(command -v google-chrome || command -v chromium)" npm run test:browser
       - run: npm run build
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
@@ -47,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${PAGE_URL%/}"
-          for p in '' tideglass-ui.js art/contours.svg docs/api.md LICENSE; do
+          for p in '' tideglass-ui.js art/contours.svg docs/api.md LICENSE current/ current/current.js depth/ depth/depth.js ping/ ping/ping.js buoys/ buoys/buoys.js trench/ trench/trench.js progress/ progress/progress.js; do
             curl --fail --silent --show-error --location --retry 5 "$base/$p" -o /dev/null
           done
           curl --fail --silent --show-error --location --retry 5 "$base/version.json?sha=$GITHUB_SHA" | node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; assert.equal(JSON.parse(fs.readFileSync(0,"utf8")).commit,process.env.GITHUB_SHA)'
