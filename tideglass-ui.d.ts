@@ -1,10 +1,15 @@
-export declare function bound(value: unknown,min?:number,max?:number,fallback?:number):number;
-export declare class TideCurrent extends HTMLElement { checked:boolean; }
-export declare class TideDepth extends HTMLElement { readonly max:number;value:number; }
-export declare class TidePing extends HTMLElement {}
-export declare class TideTrench extends HTMLElement { open:boolean; }
-export declare class TideProgress extends HTMLElement { readonly max:number;value:number; }
-export declare class TideBuoys extends HTMLElement { value:'shelf'|'slope'|'basin'; }
-export declare const components:Readonly<{'tide-current':typeof TideCurrent;'tide-depth':typeof TideDepth;'tide-ping':typeof TidePing;'tide-trench':typeof TideTrench;'tide-progress':typeof TideProgress;'tide-buoys':typeof TideBuoys}>;
+import {TideCurrent} from './current/current.js';
+export {TideCurrent};
+import {TideDepth} from './depth/depth.js';
+export {TideDepth};
+import {TidePing} from './ping/ping.js';
+export {TidePing};
+import {TideBuoys} from './buoys/buoys.js';
+export {TideBuoys};
+import {TideTrench} from './trench/trench.js';
+export {TideTrench};
+import {TideProgress} from './progress/progress.js';
+export {TideProgress};
+export declare function bound(value:unknown,min?:number,max?:number,fallback?:number):number;
+export declare const components:Readonly<{'tide-current':typeof TideCurrent;'tide-depth':typeof TideDepth;'tide-ping':typeof TidePing;'tide-buoys':typeof TideBuoys;'tide-trench':typeof TideTrench;'tide-progress':typeof TideProgress;}>;
 export declare function registerTideglass(registry?:CustomElementRegistry):void;
-declare global { interface HTMLElementTagNameMap {'tide-current':TideCurrent;'tide-depth':TideDepth;'tide-ping':TidePing;'tide-trench':TideTrench;'tide-progress':TideProgress;'tide-buoys':TideBuoys;} }
