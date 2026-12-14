@@ -72,7 +72,10 @@
     "ping",
     "buoys",
     "trench",
-    "progress"
+    "progress",
+    "llms.txt",
+    "llm.txt",
+    "SUPPORT.md"
   ],
   "scripts": {
     "test": "npm run check:components && node --test",
