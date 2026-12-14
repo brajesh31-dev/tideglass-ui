@@ -13,7 +13,16 @@
 
 ## Try it
 
-Open the [GitHub Pages location](https://brajesh31-dev.github.io/tideglass-ui/) after a successful Pages deployment, or run a local static server from this checkout:
+Open the [live Current Atlas](https://brajesh31-dev.github.io/tideglass-ui/) or try one instrument on its own:
+
+- [current](https://brajesh31-dev.github.io/tideglass-ui/current/)
+- [depth](https://brajesh31-dev.github.io/tideglass-ui/depth/)
+- [ping](https://brajesh31-dev.github.io/tideglass-ui/ping/)
+- [buoys](https://brajesh31-dev.github.io/tideglass-ui/buoys/)
+- [trench](https://brajesh31-dev.github.io/tideglass-ui/trench/)
+- [progress](https://brajesh31-dev.github.io/tideglass-ui/progress/)
+
+For local demos, serve the repository root (not an individual component folder):
 
 ```sh
 python3 -m http.server 8080
@@ -34,7 +43,7 @@ To create all six package files locally, run `npm run pack:components`. It indep
 
 ## Import the full set
 
-Copy `tideglass-ui.js` from a reviewed checkout or a versioned GitHub Release source archive. Serve it with your app, then import it:
+Copy `tideglass-ui.js` **and the six component directories** from a reviewed checkout or versioned GitHub Release source archive. Keep their relative paths; the umbrella imports their modules. Serve that tree with your app:
 
 ```html
 <script type="module" src="./tideglass-ui.js"></script>
@@ -47,7 +56,7 @@ Bundler consumers can create and use the local package without a public registry
 
 ```sh
 npm pack
-npm install ./brajesh31-dev-tideglass-ui-1.3.0.tgz
+npm install --offline ./brajesh31-dev-tideglass-ui-1.3.0.tgz
 ```
 
 ```js
@@ -69,6 +78,7 @@ npm run pack:components
 
 The browser smoke suite needs a Chromium-family browser on PATH, or set `CHROME_PATH`. Pages builds only the public files and verifies the deployed commit. Release tarballs, if published, are versioned separately; no npm registry publication is implied.
 
+- [Architecture](docs/architecture.md) · [Verification](docs/verification.md)
 - [API and theming](docs/api.md)
 - [Accessibility](docs/accessibility.md)
 - [Material and motion](docs/material-motion.md)
