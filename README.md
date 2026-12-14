@@ -6,7 +6,7 @@
 
 - **Current Switch:** tactile current-layer toggle.
 - **Depth Sampler:** native range with a depth column and readable meters.
-- **Sonar Ping:** repeatable radar pulse with a live count.
+- **Sonar Ping:** steerable pulse with layered wavefronts, readouts, and keyboard controls.
 - **Buoy Tabs:** keyboard-navigable survey zone tabs.
 - **Trench Notes:** native disclosure with a contour-fold entrance.
 - **Tide Gauge:** animated determinate survey coverage.
