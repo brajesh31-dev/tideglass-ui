@@ -1,0 +1,45 @@
+{
+  "name": "@brajesh31-dev/tideglass-ui-buoys",
+  "version": "1.3.0",
+  "description": "Tideglass UI Buoy tabs: Select a zone and watch its buoy lift on the mooring.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/tideglass-ui.git",
+    "directory": "buoys"
+  },
+  "homepage": "https://brajesh31-dev.github.io/tideglass-ui/buoys/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/tideglass-ui/issues"
+  },
+  "keywords": [
+    "tideglass-ui",
+    "web-components",
+    "custom-elements",
+    "bathymetry",
+    "motion"
+  ],
+  "exports": {
+    ".": {
+      "types": "./buoys.d.ts",
+      "import": "./buoys.js",
+      "default": "./buoys.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./buoys.d.ts",
+  "files": [
+    "buoys.js",
+    "buoys.d.ts",
+    "index.html",
+    "style.css",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
