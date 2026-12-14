@@ -1,0 +1,49 @@
+{
+  "name": "@brajesh31-dev/tideglass-ui",
+  "version": "1.0.0",
+  "description": "Animation-led, bathymetric Web Components.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/Tideglass-UI.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/Tideglass-UI/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/Tideglass-UI/issues"
+  },
+  "keywords": [
+    "web-components",
+    "bathymetry",
+    "custom-elements",
+    "motion",
+    "accessibility",
+    "design-system"
+  ],
+  "exports": {
+    ".": {
+      "types": "./tideglass-ui.d.ts",
+      "import": "./tideglass-ui.js",
+      "default": "./tideglass-ui.js"
+    }
+  },
+  "types": "./tideglass-ui.d.ts",
+  "files": [
+    "tideglass-ui.js",
+    "tideglass-ui.d.ts",
+    "art",
+    "docs",
+    "CHANGELOG.md",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node scripts/browser.mjs",
+    "build": "node scripts/build.mjs",
+    "pack:check": "npm pack --dry-run"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

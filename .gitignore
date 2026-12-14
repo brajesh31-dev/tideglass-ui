@@ -1,0 +1,4 @@
+node_modules/
+_pages/
+*.tgz
+.DS_Store

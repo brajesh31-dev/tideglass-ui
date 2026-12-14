@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Tideglass Browser Tests</title>
+<tide-current></tide-current><tide-depth></tide-depth><tide-ping></tide-ping><tide-buoys></tide-buoys><tide-trench>Fixture</tide-trench><tide-progress></tide-progress>
+<iframe title="Mobile gallery fixture" style="width:375px;height:800px;border:0"></iframe><output id="result">PENDING</output>
+<script type="module">
+import '../tideglass-ui.js';
+const check=(ok,message)=>{if(!ok)throw new Error(message)};
+const get=tag=>document.querySelector(tag);
+try{
+ const current=get('tide-current');let checked;current.addEventListener('tg-change',e=>checked=e.detail.checked);
+ current.shadowRoot.querySelector('button').click();
+ check(current.checked&&checked&&current.shadowRoot.querySelector('button').getAttribute('aria-checked')==='true','switch');
+ current.setAttribute('disabled','');current.shadowRoot.querySelector('button').click();check(current.checked,'disabled switch');
+ const depth=get('tide-depth'),input=depth.shadowRoot.querySelector('input');let value;
+ depth.addEventListener('tg-input',e=>value=e.detail.value);depth.setAttribute('max','600');input.value=350;input.dispatchEvent(new Event('input'));
+ check(value===350&&depth.value===350&&input.getAttribute('aria-valuetext')==='350 meters','depth slider input');depth.value=1000;check(depth.value===600,'depth slider clamp');
+ const ping=get('tide-ping');let count;ping.addEventListener('tg-ping',e=>count=e.detail.count);const pb=ping.shadowRoot.querySelector('button');pb.click();pb.click();
+ check(count===2&&ping.shadowRoot.querySelector('output').textContent.includes('2'),'ping');
+ const buoy=get('tide-buoys'),tabs=[...buoy.shadowRoot.querySelectorAll('button')];tabs[0].focus();tabs[0].dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true,cancelable:true}));
+ check(buoy.value==='basin'&&!buoy.shadowRoot.querySelector('#panel-basin').hidden&&buoy.shadowRoot.activeElement===tabs[2],'tab keyboard and panel');
+ const trench=get('tide-trench');const changed=new Promise(resolve=>trench.addEventListener('tg-change',resolve,{once:true}));trench.shadowRoot.querySelector('summary').click();
+ check((await changed).detail.open&&trench.open,'trench disclosure');
+ const gauge=get('tide-progress');gauge.setAttribute('max','40');gauge.value=20;const meter=gauge.shadowRoot.querySelector('[role=progressbar]');
+ check(meter.getAttribute('aria-valuenow')==='20'&&meter.getAttribute('aria-valuemax')==='40','progress values');
+ check(matchMedia('(prefers-reduced-motion: reduce)').matches&&getComputedStyle(ping.shadowRoot.querySelector('.rings i')).animationName==='none','reduced motion');
+ const iframe=get('iframe');await new Promise(resolve=>{iframe.onload=resolve;iframe.src='../'});
+ const doc=iframe.contentDocument;await doc.defaultView.customElements.whenDefined('tide-depth');
+ check(doc.querySelectorAll('.grid article').length===6,'gallery component count');
+ check(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+2,'gallery mobile layout overflow');
+ get('#result').textContent='PASS';
+}catch(e){get('#result').textContent='FAIL: '+e.message;}
+</script>
