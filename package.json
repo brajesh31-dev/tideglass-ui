@@ -7,11 +7,11 @@
   "author": "Brajesh Kumar",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/brajesh31-dev/Tideglass-UI.git"
+    "url": "git+https://github.com/brajesh31-dev/tideglass-ui.git"
   },
-  "homepage": "https://brajesh31-dev.github.io/Tideglass-UI/",
+  "homepage": "https://brajesh31-dev.github.io/tideglass-ui/",
   "bugs": {
-    "url": "https://github.com/brajesh31-dev/Tideglass-UI/issues"
+    "url": "https://github.com/brajesh31-dev/tideglass-ui/issues"
   },
   "keywords": [
     "web-components",

@@ -13,7 +13,7 @@
 
 ## Try it
 
-Open the [GitHub Pages location](https://brajesh31-dev.github.io/Tideglass-UI/) after a successful Pages deployment, or run a local static server from this checkout:
+Open the [GitHub Pages location](https://brajesh31-dev.github.io/tideglass-ui/) after a successful Pages deployment, or run a local static server from this checkout:
 
 ```sh
 python3 -m http.server 8080
