@@ -4,12 +4,12 @@
 
 **The Current Atlas.** Six dependency-free Web Components built as working bathymetric instruments. Each has original layered SVG artwork and a different motion model driven by its actual state. Chart imagery is original SVG; system fonts are not bundled.
 
-- **Current Switch:** sluice gate, drawn channel and outfall driven by the switch.
-- **Depth Sampler:** native range with a damped towed probe, flexing cable and readable meters.
-- **Sonar Ping:** steerable wavefront with distance-timed returns from fixed contacts.
-- **Buoy Tabs:** keyboard tabs that shift weighted bobbing moorings.
-- **Trench Notes:** native disclosure with a paired geological hatch.
-- **Tide Gauge:** determinate coverage with a liquid front, undertow and settling meniscus.
+- **[Current Switch](current/):** sluice gate, drawn channel and outfall driven by the switch.
+- **[Depth Sampler](depth/):** native range with a damped towed probe, flexing cable and readable meters.
+- **[Sonar Ping](ping/):** steerable wavefront with distance-timed returns from fixed contacts.
+- **[Buoy Tabs](buoys/):** keyboard tabs that shift weighted bobbing moorings.
+- **[Trench Notes](trench/):** native disclosure with a paired geological hatch.
+- **[Tide Gauge](progress/):** determinate coverage with a liquid front, undertow and settling meniscus.
 
 ## Try it
 
@@ -19,7 +19,20 @@ Open the [GitHub Pages location](https://brajesh31-dev.github.io/tideglass-ui/) 
 python3 -m http.server 8080
 ```
 
-## Import
+## Install one component
+
+The public component source, isolated demo, styles, types, and package manifest live in the [current](current/), [depth](depth/), [ping](ping/), [buoys](buoys/), [trench](trench/), and [progress](progress/) folders. Each standalone script registers exactly one tag and has no runtime dependency or asset fetch.
+
+```js
+// Only registers <tide-ping>:
+import '@brajesh31-dev/tideglass-ui/ping';
+// Or import the separately installed component package instead:
+// import '@brajesh31-dev/tideglass-ui-ping';
+```
+
+To create all six package files locally, run `npm run pack:components`. It independently installs and checks every tarball offline and writes them plus `SHA256SUMS` under `component-dist/`. Examples in the folders use local downloads; package names do not imply npmjs.com publication.
+
+## Import the full set
 
 Copy `tideglass-ui.js` from a reviewed checkout or a versioned GitHub Release source archive. Serve it with your app, then import it:
 
@@ -34,7 +47,7 @@ Bundler consumers can create and use the local package without a public registry
 
 ```sh
 npm pack
-npm install ./brajesh31-dev-tideglass-ui-1.0.0.tgz
+npm install ./brajesh31-dev-tideglass-ui-1.3.0.tgz
 ```
 
 ```js
@@ -51,6 +64,7 @@ npm test
 npm run test:browser
 npm run build
 npm run pack:check
+npm run pack:components
 ```
 
 The browser smoke suite needs a Chromium-family browser on PATH, or set `CHROME_PATH`. Pages builds only the public files and verifies the deployed commit. Release tarballs, if published, are versioned separately; no npm registry publication is implied.
