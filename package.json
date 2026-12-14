@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/tideglass-ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Animation-led, bathymetric Web Components.",
   "type": "module",
   "license": "MIT",
