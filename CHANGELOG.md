@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Added six independent top-level demo, source and package folders.
+- Kept the existing one-file browser entry and added supported umbrella import subpaths.
+- Each official component tarball installs offline, carries its material artwork and license, and registers only its own tag.
+
 ## 1.2.0
 
 - Rebuilt all six components as a connected bathymetric survey deck with dimensional gates, depth-probe cable, bearing-dependent return targets, floating buoys, a trench iris, and a coupled survey trough.
