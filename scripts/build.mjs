@@ -5,7 +5,7 @@ await syncComponents(true);
 const out=new URL('../_pages/',import.meta.url);
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
-for(const p of ['index.html','demo.js','demo.css','art','docs','tideglass-ui.js','tideglass-ui.d.ts','README.md','NOTICE.md','LICENSE','CHANGELOG.md']){
+for(const p of ['index.html','demo.js','demo.css','art','docs','tideglass-ui.js','tideglass-ui.d.ts','README.md','NOTICE.md','LICENSE','CHANGELOG.md','llms.txt','llm.txt','SUPPORT.md']){
  await cp(new URL('../'+p,import.meta.url),new URL(p,out),{recursive:true});
 }
 for(const {slug} of components){
